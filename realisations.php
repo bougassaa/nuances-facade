@@ -76,6 +76,7 @@ include_once "layouts/header.php"
         <div class="col-md">
             <?= renderImage('/images/facades/vedene-sur-apres.jpeg', 'Façade sud à Vedène après ravalement', ['class' => 'img-fluid rounded-4']) ?>
         </div>
+    <p class="mt-3"><a href="/prestation/ravalement-facade-vedene">Ravalement de façade à Vedène</a></p>
     </div>
     <hr>
     <div class="row g-4 align-items-center justify-content-center">
@@ -100,6 +101,7 @@ include_once "layouts/header.php"
         <div class="col-md">
             <?= renderImage('/images/facades/les-angles-1-apres.JPG', 'Maison aux Angles après ravalement', ['class' => 'img-fluid rounded-4']) ?>
         </div>
+    <p class="mt-3"><a href="/prestation/ravalement-facade-les-angles">Ravalement de façade aux Angles</a></p>
     </div>
     <h3 class="mt-4">Nettoyage d'une façade (avant - après) :</h3>
     <div class="row g-4 align-items-center justify-content-center">

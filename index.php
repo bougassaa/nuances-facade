@@ -182,6 +182,18 @@ include_once "layouts/header.php"
     </div>
 </div>
 
+<section id="zone-intervention" class="container py-5">
+    <h2>Zone d'intervention</h2>
+    <p>Nous intervenons dans le Haut-Vaucluse, le Gard rhodanien, la Drôme provençale et le sud de l'Ardèche.</p>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <a href="/prestation/ravalement-facade-vaucluse" class="btn btn-outline-dark">Vaucluse (84)</a>
+        <a href="/prestation/ravalement-facade-drome" class="btn btn-outline-dark">Drôme (26)</a>
+        <a href="/prestation/ravalement-facade-gard" class="btn btn-outline-dark">Gard (30)</a>
+        <a href="/prestation/ravalement-facade-ardeche" class="btn btn-outline-dark">Sud Ardèche (07)</a>
+    </div>
+    <p class="mb-0">Ravalement de façade à <a href="/prestation/ravalement-facade-orange">Orange</a>, <a href="/prestation/ravalement-facade-avignon">Avignon</a>, <a href="/prestation/ravalement-facade-bollene">Bollène</a>, <a href="/prestation/ravalement-facade-carpentras">Carpentras</a>, <a href="/prestation/ravalement-facade-pierrelatte">Pierrelatte</a>, <a href="/prestation/ravalement-facade-bagnols-sur-ceze">Bagnols-sur-Cèze</a> et dans les communes voisines.</p>
+</section>
+
 <div class="bg-dark text-light">
     <div class="container pt-5 pb-4">
         <div class="row align-items-center">
