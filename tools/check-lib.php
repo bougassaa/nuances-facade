@@ -144,3 +144,48 @@ function validatePages(array $pages, array $chantiers, string $rootDir): array
 
     return $errors;
 }
+
+/** Ensemble des trigrammes de mots (minuscules, ponctuation retirée) d'un texte. */
+function trigrams(string $text): array
+{
+    $text = mb_strtolower(html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+    $words = preg_split('/[^\p{L}\p{N}]+/u', $text, -1, PREG_SPLIT_NO_EMPTY);
+    $out = [];
+    for ($i = 0; $i + 2 < count($words); $i++) {
+        $out[$words[$i] . ' ' . $words[$i + 1] . ' ' . $words[$i + 2]] = true;
+    }
+    return $out;
+}
+
+/**
+ * Paires de sections de pages différentes qui partagent plus de $threshold de leurs trigrammes
+ * (rapporté à la plus petite des deux sections).
+ * @return string[] "slugA §i ~ slugB §j : NN %"
+ */
+function duplicatePairs(array $pages, float $threshold = 0.30): array
+{
+    $secs = [];
+    foreach ($pages as $slug => $p) {
+        foreach ($p['sections'] ?? [] as $i => $s) {
+            $t = trigrams($s['html'] ?? '');
+            if ($t) {
+                $secs[] = [$slug, $i, $t];
+            }
+        }
+    }
+    $out = [];
+    $n = count($secs);
+    for ($a = 0; $a < $n; $a++) {
+        for ($b = $a + 1; $b < $n; $b++) {
+            if ($secs[$a][0] === $secs[$b][0]) {
+                continue;
+            }
+            $common = count(array_intersect_key($secs[$a][2], $secs[$b][2]));
+            $ratio = $common / min(count($secs[$a][2]), count($secs[$b][2]));
+            if ($ratio > $threshold) {
+                $out[] = sprintf('%s §%d ~ %s §%d : %d %%', $secs[$a][0], $secs[$a][1], $secs[$b][0], $secs[$b][1], round($ratio * 100));
+            }
+        }
+    }
+    return $out;
+}

@@ -17,7 +17,7 @@ $say = static function (bool $ok, string $msg) use (&$fail) {
 
 // 1. Tests unitaires
 echo "Tests unitaires\n";
-foreach (['test-communes-lib.php', 'test-check-lib.php'] as $t) {
+foreach (['test-communes-lib.php', 'test-check-lib.php', 'test-dup.php', 'test-render.php', 'test-links.php'] as $t) {
     exec('php ' . escapeshellarg(__DIR__ . "/tests/$t") . ' 2>&1', $out, $code);
     $say($code === 0, $t);
     $out = [];
@@ -51,6 +51,11 @@ $errors = validatePages($pages, $chantiers, $root);
 $say($errors === [], count($errors) . ' erreur(s) de contenu');
 foreach (array_slice($errors, 0, 40) as $e) {
     echo "      - $e\n";
+}
+$dups = duplicatePairs($pages, 0.30);
+$say($dups === [], count($dups) . ' paire(s) de sections trop proches (> 30 % de trigrammes)');
+foreach (array_slice($dups, 0, 20) as $d) {
+    echo "      - $d\n";
 }
 $say($redirs === ['mornas' => 'vaucluse', 'visan' => 'vaucluse', 'tulette' => 'drome'], 'redirections attendues');
 
