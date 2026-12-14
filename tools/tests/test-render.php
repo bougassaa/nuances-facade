@@ -50,4 +50,18 @@ check($r['status'] === 301 && $r['location'] === 'https://www.nuances-facade.fr/
 $x = get('/prestation/ravalement-facade-inconnue');
 check($x['status'] === 404 && str_contains($x['body'], 'Page introuvable'), '404 avec page introuvable');
 
+$sm = get('/sitemap.xml');
+check($sm['status'] === 200 && stripos($sm['headers'], 'content-type: application/xml') !== false, 'sitemap 200 application/xml');
+$xml = @simplexml_load_string($sm['body']);
+check($xml !== false, 'sitemap XML valide');
+$locs = [];
+if ($xml) { foreach ($xml->url as $u) { $locs[] = (string) $u->loc; } }
+$static = ['/', '/contact', '/ravalement-facade', '/prestations', '/les-finitions-de-facade', '/realisations', '/mentions-legales', '/rgpd'];
+check(!array_diff(array_map(fn ($p) => 'https://www.nuances-facade.fr' . $p, $static), $locs), 'sitemap : 8 pages statiques');
+$fx = require __DIR__ . '/fixtures/render/communes.php';
+check(count($locs) === 8 + count($fx), 'sitemap : 8 + toutes les entrées de données');
+check(in_array('https://www.nuances-facade.fr/prestation/ravalement-facade-laudun-l-ardoise', $locs, true), 'sitemap : page commune');
+check(!preg_grep('/mornas|visan|tulette/', $locs), 'sitemap : aucune page redirigée');
+check($xml && (string) $xml->url[8]->lastmod === '2026-12-14', 'sitemap : lastmod = maj');
+
 done();

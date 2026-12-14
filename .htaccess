@@ -35,6 +35,11 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.+?)/+$ https://www.nuances-facade.fr/$1 [R=301,L]
 
 # ============================================================
+#  4b. Sitemap dynamique : /sitemap.xml -> sitemap.php (interne)
+# ============================================================
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# ============================================================
 #  5. Pages villes : /prestation/xxx  ->  routerCities.php (interne)
 # ============================================================
 RewriteRule ^prestation/([A-Za-z0-9-]+)/?$ routerCities.php?route=$1 [L,QSA]
