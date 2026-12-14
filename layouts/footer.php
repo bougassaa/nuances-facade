@@ -33,16 +33,28 @@
                 <h2 class="h4">Secteurs</h2>
                 <ul class="nav flex-column">
                     <li>
-                        <a href="/prestation/ravalement-facade-vaucluse" class="nav-link text-secondary">Ravalement facade Vaucluse - 84</a>
+                        <a href="/prestation/ravalement-facade-vaucluse" class="nav-link text-secondary">Ravalement de façade Vaucluse (84)</a>
                     </li>
                     <li>
-                        <a href="/prestation/ravalement-facade-drome" class="nav-link text-secondary">Ravalement facade Drôme - 26</a>
+                        <a href="/prestation/ravalement-facade-drome" class="nav-link text-secondary">Ravalement de façade Drôme (26)</a>
                     </li>
                     <li>
-                        <a href="/prestation/ravalement-facade-ardeche" class="nav-link text-secondary">Ravalement facade Ardèche - 07</a>
+                        <a href="/prestation/ravalement-facade-gard" class="nav-link text-secondary">Ravalement de façade Gard (30)</a>
                     </li>
                     <li>
-                        <a href="/prestation/ravalement-facade-gard" class="nav-link text-secondary">Ravalement facade Gard - 30</a>
+                        <a href="/prestation/ravalement-facade-ardeche" class="nav-link text-secondary">Ravalement de façade sud Ardèche (07)</a>
+                    </li>
+                    <li>
+                        <a href="/prestation/ravalement-facade-orange" class="nav-link text-secondary">Façadier à Orange</a>
+                    </li>
+                    <li>
+                        <a href="/prestation/ravalement-facade-avignon" class="nav-link text-secondary">Façadier à Avignon</a>
+                    </li>
+                    <li>
+                        <a href="/prestation/ravalement-facade-bollene" class="nav-link text-secondary">Façadier à Bollène</a>
+                    </li>
+                    <li>
+                        <a href="/prestation/ravalement-facade-carpentras" class="nav-link text-secondary">Façadier à Carpentras</a>
                     </li>
                 </ul>
             </div>
