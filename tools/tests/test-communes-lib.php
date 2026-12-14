@@ -65,6 +65,14 @@ check(($jd['@graph'][1]['areaServed']['@type'] ?? null) === 'AdministrativeArea'
 // departementSlug
 check(departementSlug('07') === 'ardeche' && departementSlug('84') === 'vaucluse' && departementSlug('26') === 'drome' && departementSlug('30') === 'gard', 'slugs départements');
 
+// aCommune : préposition correcte devant le nom
+check(aCommune('Vedène') === 'à Vedène', 'à Vedène');
+check(aCommune('Les Angles') === 'aux Angles', 'aux Angles');
+check(aCommune('Le Pontet') === 'au Pontet', 'au Pontet');
+check(aCommune("Laudun-l'Ardoise") === "à Laudun-l'Ardoise", "à Laudun-l'Ardoise");
+$svc = json_decode(preg_replace('#^<script[^>]*>|</script>$#', '', trim(jsonLdFor('le-pontet', ['type' => 'commune', 'nom' => 'Le Pontet', 'dep' => '84', 'lat' => 0, 'lng' => 0], []))), true);
+check(($svc['@graph'][1]['name'] ?? '') === 'Ravalement de façade au Pontet', 'Service : préposition correcte');
+
 // wordCount
 check(wordCount(['intro' => 'un deux', 'sections' => [['html' => '<p>trois <strong>quatre</strong></p>']]]) === 4, 'comptage de mots');
 check(wordCount(['intro' => "l'enduit à la chaux", 'sections' => []]) === 4, 'comptage avec apostrophe');

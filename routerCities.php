@@ -1,33 +1,20 @@
 <?php
+/**
+ * Pages communes et départements : /prestation/ravalement-facade-{slug}
+ * Contenu : data/communes.php — spec : docs/superpowers/specs/2026-12-14-pages-communes-design.md
+ */
+require_once __DIR__ . '/layouts/communes-lib.php';
+require_once __DIR__ . '/layouts/helpers.php';
 
-$routes = [
-    'ravalement-facade-vaucluse' => 'Vaucluse - 84',
-    'ravalement-facade-drome' => 'Drôme - 26',
-    'ravalement-facade-gard' => 'Gard - 30',
-    'ravalement-facade-ardeche' => 'Ardèche - 07',
-    'ravalement-facade-orange' => 'Orange',
-    'ravalement-facade-bollene' => 'Bollène',
-    'ravalement-facade-valreas' => 'Valréas',
-    'ravalement-facade-montelimar' => 'Montélimar',
-    'ravalement-facade-pierrelatte' => 'Pierrelatte',
-    'ravalement-facade-nyons' => 'Nyons',
-    'ravalement-facade-lapalud' => 'Lapalud',
-    'ravalement-facade-laudun-l-ardoise' => 'Laudun l\'Ardoise',
-    'ravalement-facade-carpentras' => 'Carpentras',
-    'ravalement-facade-mondragon' => 'Mondragon',
-    'ravalement-facade-piolenc' => 'Piolenc',
-    'ravalement-facade-pont-saint-esprit' => 'Pont-Saint-Esprit',
-    'ravalement-facade-mornas' => 'Mornas',
-    'ravalement-facade-grignan' => 'Grignan',
-    'ravalement-facade-visan' => 'Visan',
-    'ravalement-facade-camaret-sur-aigues' => 'Camaret-sur-Aigues',
-    'ravalement-facade-tulette' => 'Tulette',
-    'ravalement-facade-vaison-la-romaine' => 'Vaison-la-Romaine',
-    'ravalement-facade-suze-la-rousse' => 'Suze-la-Rousse',
-    'ravalement-facade-avignon' => 'Avignon',
-];
+$pages = loadCommunes();
+$route = resolveRoute((string) ($_REQUEST['route'] ?? ''), $pages, loadRedirections());
 
-if(!isset($_REQUEST['route']) || !isset($routes[$_REQUEST['route']])) {
+if ($route['status'] === 301) {
+    header('Location: ' . NF_SITE_URL . $route['location'], true, 301);
+    exit;
+}
+
+if ($route['status'] === 404) {
     http_response_code(404);
     $title = "Page introuvable | Nuances Façade";
     include_once 'layouts/header.php';
@@ -41,64 +28,157 @@ if(!isset($_REQUEST['route']) || !isset($routes[$_REQUEST['route']])) {
     include_once 'layouts/footer.php';
     return;
 }
-$city = $routes[$_REQUEST['route']];
-$title = "Façadier $city | façade maison, nettoyage maison";
-$description = "Ravalement de facade vers $city. Devis gratuits pour enduits, joints de pierre, nettoyage de façades et toitures vers $city.";
+
+$h = static fn ($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
+
+$slug = $route['slug'];
+$e = $pages[$slug];
+$isDep = $e['type'] === 'departement';
+$label = $e['libelle'] ?? $e['nom'];
+$depSlug = departementSlug($e['dep']);
+$dep = $pages[$depSlug] ?? null;
+
+$title = $h(pageTitle($e));
+$description = $h($e['meta_description']);
+$canonical = communeUrl($slug);
+$extraHead = jsonLdFor($slug, $e, $pages);
+
+// Chantiers : à 30 km ou moins pour une commune, ceux du département pour un département.
+$chantiers = loadChantiers();
+if ($isDep) {
+    $chantiers = array_filter($chantiers, static fn ($c) => ($c['dep'] ?? '') === $e['dep']);
+} else {
+    $chantiers = chantiersNear($e['lat'], $e['lng'], $chantiers);
+}
+$chantiersParCommune = [];
+foreach ($chantiers as $c) {
+    $chantiersParCommune[$c['commune']][] = $c;
+}
+
+// Sources de la page (dédoublonnées par URL).
+$sources = [];
+foreach ($e['sections'] as $s) {
+    foreach ($s['sources'] as $src) {
+        $sources[$src['url']] = $src['titre'];
+    }
+}
 
 include_once 'layouts/header.php';
 ?>
 <div class="container container-min-height navbar-offset py-3">
-    <h1>Ravalement de façade <?= $city ?></h1>
-    <p>
-        Chez Nuances Façade, nous sommes spécialisés dans le ravalement de façade et les prestations qui y sont liées pour les habitants vers <?= $city ?>.
-        Nous sommes à votre disposition pour rénover et embellir votre façade en utilisant les techniques les plus modernes et les matériaux les plus adaptés.
-        Que vous soyez un particulier ou un professionnel, nous pouvons également effectuer des travaux de nettoyage de façade, de nettoyage de toiture et de joints
-        de pierre pour vous offrir une maison ou un bâtiment impeccable vers <?= $city ?>.
-    </p>
-    <p>
-        Contactez-nous dès aujourd'hui pour obtenir un devis gratuit et bénéficier de notre expertise et de notre savoir-faire pour tous vos projets de rénovation de façade vers <?= $city ?>.
-    </p>
+    <nav aria-label="Fil d'Ariane">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Accueil</a></li>
+            <?php if (!$isDep && $dep !== null): ?>
+                <li class="breadcrumb-item"><a href="<?= communeUrl($depSlug) ?>"><?= $h($dep['nom']) ?></a></li>
+            <?php endif; ?>
+            <li class="breadcrumb-item active" aria-current="page"><?= $h($label) ?></li>
+        </ol>
+    </nav>
 
-    <div class="alert alert-success" role="alert">
-        <h4 class="alert-heading">😁 Visitez notre site !</h4>
-        <div>Commencez par là pour visiter notre site : <a href="/" type="button" class="btn btn-light">C'est parti</a></div>
+    <?php if ($isDep): ?>
+        <h1>Ravalement de façade : <?= $h($label) ?> (<?= $h($e['dep']) ?>)</h1>
+    <?php else: ?>
+        <h1>Ravalement de façade <?= $h(aCommune($e['nom'])) ?></h1>
+    <?php endif; ?>
+
+    <p class="lead"><?= $h($e['intro']) ?></p>
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="/contact" class="btn btn-primary">Demander un devis gratuit</a>
+        <a href="tel:0651388181" class="btn btn-outline-primary">Appeler le 06 51 38 81 81</a>
     </div>
 
-    <div>
-        <?= renderImage('/images/facades/home-3.jpeg', 'Façade rénovée par Nuances Façade', ['class' => 'd-block w-100 h-100 object-fit-cover rounded-4']) ?>
-    </div>
+    <?php if (!empty($e['image'])): $img = $e['image']; ?>
+        <figure class="figure w-100 mb-4">
+            <?= renderImage($img['fichier'], $img['alt'], ['class' => 'figure-img img-fluid rounded-4 w-100 commune-photo']) ?>
+            <figcaption class="figure-caption">
+                <?= $h($img['legende']) ?>. Photo : <?= $h($img['auteur']) ?>,
+                <a href="<?= $h($img['licence_url']) ?>" rel="nofollow noopener" target="_blank"><?= $h($img['licence']) ?></a>,
+                <a href="<?= $h($img['source_url']) ?>" rel="nofollow noopener" target="_blank">source</a>.
+            </figcaption>
+        </figure>
+    <?php endif; ?>
 
-    <div class="mt-4">
-        <p>
-            Faites appel à un facadier <?= $city ?> expérimenté pour tous vos besoins en façade et découvrez les nombreux bénéfices que cela vous apporte.
-            Chez Nuances Façade, nous sommes spécialisés dans le ravalement de façade, le nettoyage de façade, le nettoyage de toiture et les joints de pierre.
-            En engageant notre équipe de facadiers qualifiés, vous bénéficiez d'un travail de qualité supérieure, réalisé avec expertise et savoir-faire.
-        </p>
-        <p>
-            Grâce à notre expertise, nous sommes en mesure de restaurer et de transformer l'aspect de votre façade, améliorant ainsi l'esthétique de votre propriété.
-            En choisissant un facadier local, vous bénéficiez également d'une connaissance approfondie des spécificités climatiques et architecturales de la région, garantissant un résultat adapté et durable.
-        </p>
-        <p>
-            Nous mettons tout en œuvre pour vous offrir un service personnalisé, répondant à vos besoins spécifiques.
-            En confiant votre projet à notre équipe, vous pouvez être assuré d'une prestation de qualité, avec des matériaux de première classe et des techniques avancées.
-            Ne laissez pas votre façade perdre de son éclat, contactez un façadier <?= $city ?> dès aujourd'hui pour redonner vie à votre extérieur.
-        </p>
-        <p>
-            Voir <a href="/les-finitions-de-facade">ici nos finitions de crépi</a> ou sinon <a href="/realisations">ici pour nos réalisations</a>.
-        </p>
-    </div>
+    <?php foreach ($e['sections'] as $s): ?>
+        <h2 class="h3 mt-4"><?= $h($s['titre']) ?></h2>
+        <?= $s['html'] /* HTML de confiance, balises limitées (contrôlé par tools/check-communes.php) */ ?>
+    <?php endforeach; ?>
 
-    <div class="mt-3">
-        <div>Les autres secteurs :</div>
-        <ul class="nav flex-column">
-            <?php foreach ($routes as $key => $c): ?>
-                <?php if ($city == $c) continue; ?>
-                <li class="nav-item">
-                    <a class="nav-link" href="/prestation/<?= $key ?>">Ravalement de facade <?= $c ?></a>
-                </li>
+    <?php if ($isDep): ?>
+        <section id="communes" class="mt-5">
+            <h2 class="h3">Nos communes <?= $h($label === $e['nom'] ? 'du département' : 'du secteur') ?></h2>
+            <ul class="row list-unstyled g-2">
+                <?php foreach ($pages as $s2 => $p): if ($p['type'] !== 'commune' || $p['dep'] !== $e['dep']) continue; ?>
+                    <li class="col-sm-6 col-lg-4"><a href="<?= communeUrl($s2) ?>">Ravalement de façade <?= $h(aCommune($p['nom'])) ?></a></li>
+                <?php endforeach; ?>
+            </ul>
+            <?php if (!empty($e['autres_communes'])): ?>
+                <p>Nous intervenons aussi à <?= $h(implode(', ', $e['autres_communes'])) ?>.</p>
+            <?php endif; ?>
+        </section>
+    <?php endif; ?>
+
+    <section id="nos-prestations" class="card bg-light mt-5">
+        <div class="card-body">
+            <h2 class="h4">Nos prestations</h2>
+            <p class="mb-0">
+                Nuances Façade réalise le <a href="/ravalement-facade">ravalement de façade</a> (enduits, crépis, reprise des fissures),
+                le <a href="/prestations#nettoyage-facade">nettoyage de façade</a> et de <a href="/prestations#nettoyage-toiture">toiture</a>,
+                ainsi que les <a href="/prestations#joint-pierre">joints de pierre</a>.
+                Découvrez aussi <a href="/les-finitions-de-facade">nos finitions de crépi</a>. Le devis est gratuit.
+            </p>
+        </div>
+    </section>
+
+    <?php if ($chantiersParCommune): ?>
+        <section id="chantiers" class="mt-5">
+            <h2 class="h3"><?= $isDep ? 'Nos chantiers dans le secteur' : 'Nos chantiers à proximité' ?></h2>
+            <?php foreach ($chantiersParCommune as $commune => $liste): ?>
+                <h3 class="h5 mt-4">Chantier <?= $h(aCommune($commune)) ?></h3>
+                <div class="row g-4">
+                    <?php foreach ($liste as $c): ?>
+                        <div class="col-lg-6">
+                            <p class="mb-2 text-muted"><?= $h($c['libelle']) ?> (avant / après)</p>
+                            <div class="row g-2">
+                                <div class="col-6"><?= renderImage($c['avant'], $c['alt_avant'], ['class' => 'chantier-photo rounded-4']) ?></div>
+                                <div class="col-6"><?= renderImage($c['apres'], $c['alt_apres'], ['class' => 'chantier-photo rounded-4']) ?></div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endforeach; ?>
+        </section>
+    <?php endif; ?>
+    <p class="mt-3"><a href="/realisations">Voir toutes nos réalisations</a></p>
+
+    <?php if (!$isDep): ?>
+        <section id="voisines" class="mt-5">
+            <h2 class="h3">Nous intervenons aussi près de chez vous</h2>
+            <ul class="list-unstyled">
+                <?php foreach (nearestCommunes($slug, $pages) as $v): ?>
+                    <li><a href="<?= communeUrl($v) ?>">Ravalement de façade <?= $h(aCommune($pages[$v]['nom'])) ?></a></li>
+                <?php endforeach; ?>
+                <?php if ($dep !== null): ?>
+                    <li class="mt-2"><a href="<?= communeUrl($depSlug) ?>">Toutes nos communes : <?= $h($dep['libelle'] ?? $dep['nom']) ?></a></li>
+                <?php endif; ?>
+            </ul>
+        </section>
+    <?php endif; ?>
+
+    <section class="text-center bg-dark text-light rounded-4 p-4 mt-5">
+        <h2 class="h4">Un projet de façade <?= $isDep ? '' : $h(aCommune($e['nom'])) ?> ?</h2>
+        <p>Devis gratuit, déplacement offert pour évaluer votre façade.</p>
+        <a href="/contact" class="btn btn-light">Demander un devis</a>
+        <a href="tel:0651388181" class="btn btn-outline-light">06 51 38 81 81</a>
+    </section>
+
+    <section id="sources" class="mt-5 small text-muted">
+        <h2 class="h6">Sources</h2>
+        <ul>
+            <?php foreach ($sources as $url => $t): ?>
+                <li><a href="<?= $h($url) ?>" rel="nofollow noopener" target="_blank" class="link-secondary"><?= $h($t) ?></a></li>
             <?php endforeach; ?>
         </ul>
-    </div>
+    </section>
 </div>
-
 <?php include_once 'layouts/footer.php'; ?>

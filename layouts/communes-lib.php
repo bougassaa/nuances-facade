@@ -133,6 +133,20 @@ if (!function_exists('resolveRoute')) {
     }
 }
 
+if (!function_exists('aCommune')) {
+    /** « à Vedène », « au Pontet », « aux Angles ». */
+    function aCommune(string $nom): string
+    {
+        if (str_starts_with($nom, 'Les ')) {
+            return 'aux ' . substr($nom, 4);
+        }
+        if (str_starts_with($nom, 'Le ')) {
+            return 'au ' . substr($nom, 3);
+        }
+        return 'à ' . $nom;
+    }
+}
+
 if (!function_exists('jsonLdFor')) {
     /** Bloc <script type="application/ld+json"> : BreadcrumbList + Service. */
     function jsonLdFor(string $slug, array $entry, array $pages): string
@@ -156,7 +170,7 @@ if (!function_exists('jsonLdFor')) {
                 ['@type' => 'BreadcrumbList', 'itemListElement' => $list],
                 [
                     '@type' => 'Service',
-                    'name' => 'Ravalement de façade ' . ($isDep ? '' : 'à ') . $entry['nom'],
+                    'name' => 'Ravalement de façade ' . ($isDep ? $entry['nom'] : aCommune($entry['nom'])),
                     'serviceType' => 'Ravalement de façade',
                     'url' => NF_SITE_URL . communeUrl($slug),
                     'provider' => [

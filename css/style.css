@@ -159,3 +159,10 @@ footer.bg-dark .nav-link:hover,
 footer.bg-dark .nav-link:focus {
     color: #dee2e6;
 }
+/* Pages communes : photos avant/après homogènes */
+.chantier-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
