@@ -189,3 +189,39 @@ function duplicatePairs(array $pages, float $threshold = 0.30): array
     }
     return $out;
 }
+
+/**
+ * Redirections : chaque cible doit être une page existante, et une clé redirigée ne doit pas être une page.
+ * @return string[]
+ */
+function validateRedirections(array $redirections, array $pages): array
+{
+    $errors = [];
+    foreach ($redirections as $from => $to) {
+        if (!isset($pages[$to])) {
+            $errors[] = "redirection $from: cible inexistante $to";
+        }
+        if (isset($pages[$from])) {
+            $errors[] = "redirection $from: ce slug est aussi une page";
+        }
+    }
+    return $errors;
+}
+
+/**
+ * Pages requises manquantes (la liste attendue est un minimum : ajouter une commune reste permis).
+ * @param array<string, string[]> $required type => slugs
+ * @return string[] "type: slug"
+ */
+function missingRequired(array $pages, array $required): array
+{
+    $missing = [];
+    foreach ($required as $type => $slugs) {
+        foreach ($slugs as $s) {
+            if (($pages[$s]['type'] ?? null) !== $type) {
+                $missing[] = "$type: $s";
+            }
+        }
+    }
+    return $missing;
+}

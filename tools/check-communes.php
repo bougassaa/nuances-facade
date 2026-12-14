@@ -25,6 +25,7 @@ foreach (['test-communes-lib.php', 'test-check-lib.php', 'test-dup.php', 'test-r
 
 // 2. Données
 echo "Données\n";
+// Pages de la 1re vague (minimum requis ; une commune ajoutée dans data/ ne bloque pas le contrôle).
 const NF_EXPECTED = [
     'departement' => ['vaucluse', 'drome', 'gard', 'ardeche'],
     'commune' => [
@@ -39,14 +40,10 @@ const NF_EXPECTED = [
 $pages = loadCommunes();
 $chantiers = loadChantiers();
 $redirs = loadRedirections();
-foreach (NF_EXPECTED as $type => $slugs) {
-    $have = array_keys(array_filter($pages, fn ($p) => ($p['type'] ?? '') === $type));
-    $missing = array_diff($slugs, $have);
-    $extra = array_diff($have, $slugs);
-    $say(!$missing && !$extra, count($have) . "/" . count($slugs) . " $type(s)"
-        . ($missing ? ' — manquants : ' . implode(', ', $missing) : '')
-        . ($extra ? ' — en trop : ' . implode(', ', $extra) : ''));
-}
+$missing = missingRequired($pages, NF_EXPECTED);
+$say($missing === [], count(array_filter($pages, fn ($p) => ($p['type'] ?? '') === 'commune')) . ' communes, '
+    . count(array_filter($pages, fn ($p) => ($p['type'] ?? '') === 'departement')) . ' départements'
+    . ($missing ? ' — manquantes : ' . implode(', ', $missing) : ' (les 36 pages de la 1re vague sont présentes)'));
 $errors = validatePages($pages, $chantiers, $root);
 $say($errors === [], count($errors) . ' erreur(s) de contenu');
 foreach (array_slice($errors, 0, 40) as $e) {
@@ -57,7 +54,11 @@ $say($dups === [], count($dups) . ' paire(s) de sections trop proches (> 30 % de
 foreach (array_slice($dups, 0, 20) as $d) {
     echo "      - $d\n";
 }
-$say($redirs === ['mornas' => 'vaucluse', 'visan' => 'vaucluse', 'tulette' => 'drome'], 'redirections attendues');
+$redirErrors = validateRedirections($redirs, $pages);
+$say($redirErrors === [], count($redirs) . ' redirection(s), ' . count($redirErrors) . ' erreur(s)');
+foreach ($redirErrors as $e) {
+    echo "      - $e\n";
+}
 
 // 3. Rendu HTTP via le serveur de dev
 echo "Rendu HTTP (serveur de dev)\n";

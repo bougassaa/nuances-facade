@@ -47,4 +47,15 @@ check(hasError(mutate($ok, fn (&$p) => $p['testville']['cp'] = ''), 'testville',
 $chantierKo = ['c1' => ['commune' => 'X', 'lat' => 0, 'lng' => 0, 'avant' => '/images/facades/inexistant.jpeg', 'apres' => '/images/facades/garage-apres.jpeg', 'alt_avant' => 'a', 'alt_apres' => 'b', 'libelle' => 'l']];
 check(hasError($ok, 'chantier c1', 'image', $chantierKo), 'chantier avec photo manquante');
 
+// validateRedirections : cibles existantes, clés qui ne sont pas des pages
+check(validateRedirections(['mornas' => 'gard'], $ok) === [], 'redirection vers une page existante : OK');
+check(count(validateRedirections(['mornas' => 'inexistante'], $ok)) === 1, 'redirection vers une page absente : erreur');
+check(count(validateRedirections(['testville' => 'gard'], $ok)) === 1, 'clé de redirection qui est aussi une page : erreur');
+
+// missingRequired : la liste attendue est un minimum, les ajouts sont permis
+$req = ['departement' => ['gard'], 'commune' => ['testville']];
+check(missingRequired($ok, $req) === [], 'toutes les pages requises présentes');
+check(missingRequired($ok + ['nouvelle' => $fx['base_commune']], $req) === [], 'une commune ajoutée n\'est pas une erreur');
+check(missingRequired(['gard' => $fx['base_departement']], $req) === ['commune: testville'], 'page requise manquante signalée');
+
 done();
