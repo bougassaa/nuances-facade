@@ -17,7 +17,7 @@ $say = static function (bool $ok, string $msg) use (&$fail) {
 
 // 1. Tests unitaires
 echo "Tests unitaires\n";
-foreach (['test-communes-lib.php', 'test-check-lib.php', 'test-dup.php', 'test-render.php', 'test-links.php'] as $t) {
+foreach (['test-communes-lib.php', 'test-check-lib.php', 'test-dup.php', 'test-render.php', 'test-links.php', 'test-call-bar.php'] as $t) {
     exec('php ' . escapeshellarg(__DIR__ . "/tests/$t") . ' 2>&1', $out, $code);
     $say($code === 0, $t);
     $out = [];
