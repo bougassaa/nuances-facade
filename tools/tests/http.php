@@ -1,6 +1,6 @@
 <?php
 // Démarre le serveur de dev (avec un NF_DATA_DIR optionnel) et fournit get().
-function nf_start_server(int $port, ?string $dataDir = null)
+function nf_start_server(int $port, ?string $dataDir = null, array $phpArgs = [])
 {
     $root = realpath(__DIR__ . '/../..');
     $env = getenv();
@@ -9,7 +9,7 @@ function nf_start_server(int $port, ?string $dataDir = null)
     } else {
         unset($env['NF_DATA_DIR']);
     }
-    $proc = proc_open(['php', '-S', "127.0.0.1:$port", 'tools/dev-router.php'],
+    $proc = proc_open(['php', ...$phpArgs, '-S', "127.0.0.1:$port", 'tools/dev-router.php'],
         [0 => ['pipe', 'r'], 1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pipes, $root, $env);
     usleep(700000);
     register_shutdown_function(static function () use ($proc) { proc_terminate($proc); });
