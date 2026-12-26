@@ -307,8 +307,11 @@
         liens hypertextes vers d’autres sites, mis en place avec l’autorisation de <a href="https://www.nuances-facade.fr/">https://www.nuances-facade.fr/</a>.
         Cependant, <a href="https://www.nuances-facade.fr/">https://www.nuances-facade.fr/</a> n’a pas la possibilité de
         vérifier le contenu des sites ainsi visités, et n’assumera en conséquence aucune responsabilité de ce fait.</p>
-    Sauf si vous décidez de désactiver les cookies, vous acceptez que le site puisse les utiliser. Vous pouvez à tout moment désactiver ces cookies et ce gratuitement à partir des possibilités de désactivation qui vous sont offertes et rappelées ci-après, sachant que cela peut réduire ou empêcher l’accessibilité à tout ou partie des Services proposés par le site.
-    <p></p>
+    <p>
+        Avec votre accord seulement, le site utilise des cookies de Google Ads, pour savoir si nos annonces nous amènent
+        des demandes (formulaire envoyé ou clic sur notre numéro de téléphone). Ils ne servent pas à vous montrer de la
+        publicité personnalisée. Si vous refusez, rien n’est chargé et le site fonctionne normalement. Votre choix est
+        conservé 6 mois et vous pouvez le modifier à tout moment avec le lien « Gérer les cookies » en bas de page.</p>
 
     <h3>9.1. « COOKIES »</h3>
     <p>

@@ -200,3 +200,35 @@ footer.bg-dark .nav-link:focus {
         padding-bottom: calc(56px + env(safe-area-inset-bottom));
     }
 }
+
+/* Bandeau cookies : au-dessus du bouton « Appeler » sur mobile, en bas à gauche sur bureau. */
+#bandeau-cookies {
+    position: fixed;
+    left: .75rem;
+    right: .75rem;
+    bottom: calc(56px + .75rem + env(safe-area-inset-bottom));
+    z-index: 1035;
+    padding: .85rem 1rem;
+    border-radius: .5rem;
+    background-color: #212529;
+    color: #fff;
+    font-size: .9rem;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, .35);
+}
+
+#bandeau-cookies p {
+    margin-bottom: .65rem;
+}
+
+#bandeau-cookies a {
+    color: #fff;
+}
+
+@media (min-width: 768px) {
+    #bandeau-cookies {
+        right: auto;
+        bottom: 1rem;
+        left: 1rem;
+        max-width: 380px;
+    }
+}
