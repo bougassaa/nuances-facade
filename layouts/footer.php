@@ -27,6 +27,9 @@
                     <li>
                         <a href="/rgpd" class="nav-link text-secondary">Droits RGPD</a>
                     </li>
+                    <li>
+                        <a href="#bandeau-cookies" id="gerer-cookies" class="nav-link text-secondary">Gérer les cookies</a>
+                    </li>
                 </ul>
             </div>
             <div class="col-sm">
@@ -67,6 +70,14 @@
     Appeler le 06 51 38 81 81
 </a>
 
+<div id="bandeau-cookies" role="region" aria-label="Choix des cookies" hidden>
+    <p>Avec votre accord, nous utilisons des cookies Google pour savoir si nos annonces nous amènent des demandes. <a href="/rgpd">En savoir plus</a></p>
+    <div class="d-flex gap-2">
+        <button type="button" class="btn btn-sm btn-light flex-fill" data-consentement="non">Refuser</button>
+        <button type="button" class="btn btn-sm btn-light flex-fill" data-consentement="oui">Accepter</button>
+    </div>
+</div>
+
 <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvas-menu">
     <div class="offcanvas-header justify-content-end">
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
@@ -104,5 +115,6 @@
 
 <script src="/js/bootstrap.bundle.min.js"></script>
 <script src="/js/script.js"></script>
+<script src="/js/suivi.js?v=1"></script>
 </body>
 </html>

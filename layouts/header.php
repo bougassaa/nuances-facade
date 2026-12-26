@@ -32,7 +32,7 @@ require_once __DIR__ . '/helpers.php';
     <link rel="shortcut icon" href="/images/logo/nf-logo-square-48.png" type="image/png">
     <link rel="apple-touch-icon" href="/images/logo/nf-logo-square-144.png" />
     <link rel="stylesheet" href="/css/bootstrap.min.css">
-    <link rel="stylesheet" href="/css/style.css?v=4">
+    <link rel="stylesheet" href="/css/style.css?v=5">
     <?php $canonicalPath = isset($canonical) ? $canonical : rtrim(strtok($_SERVER['REQUEST_URI'], '?'), '/'); ?>
     <link rel="canonical" href="https://www.nuances-facade.fr<?= $canonicalPath === '' ? '/' : $canonicalPath ?>" />
     <script type="application/ld+json">
@@ -56,22 +56,6 @@ require_once __DIR__ . '/helpers.php';
             ]
         }
     </script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-954007139">
-    </script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'AW-954007139');
-    </script>
-    <!-- Event snippet for Website traffic conversion page (only for contact page) -->
-    <?php if (strpos($_SERVER['REQUEST_URI'], 'contact') !== false): ?>
-        <script>
-            gtag('event', 'conversion', {'send_to': 'AW-954007139/pCOaCNO0x58YEOP888YD'});
-        </script>
-    <?php endif; ?>
     <?php if (isset($extraHead)) { echo $extraHead; } ?>
 </head>
 <body>
@@ -79,7 +63,7 @@ require_once __DIR__ . '/helpers.php';
 <div class="notification-container">
     <?php if (isset($_SESSION['message_sent'])): ?>
         <?php unset($_SESSION['message_sent']); ?>
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <div class="alert alert-success alert-dismissible fade show" role="alert" data-conversion="formulaire">
             Votre message a bien été envoyé ✅
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
