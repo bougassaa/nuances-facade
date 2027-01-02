@@ -239,7 +239,7 @@ include_once "layouts/header.php"
                 De plus, notre formulaire de contact est accessible à tout moment, vous permettant ainsi de nous joindre facilement, quelle que soit l'heure.
             </p>
             <p class="mb-0">
-                En tant qu'entreprise spécialisée dans la façade à Valréas, nous intervenons dans les environs, couvrant les départements du Vaucluse, de la Drôme, de l'Ardèche et du Gard.
+                En tant qu'entreprise spécialisée dans la façade à Orange, nous intervenons dans les environs, couvrant les départements du Vaucluse, de la Drôme, de l'Ardèche et du Gard.
                 Notre équipe se déplace gratuitement pour évaluer vos besoins et vous fournir une solution adaptée. N'hésitez pas à nous contacter dès maintenant pour un service professionnel et personnalisé pour votre façade.
             </p>
         </div>

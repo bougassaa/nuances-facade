@@ -45,8 +45,8 @@ require_once __DIR__ . '/helpers.php';
             "description": "Entreprise de ravalement de façade et prestations associées (nettoyage, joints de pierre) dans les régions de Drôme, Vaucluse, Gard et Ardèche. Devis gratuit.",
             "address": {
                 "@type": "PostalAddress",
-                "addressLocality": "Valréas",
-                "postalCode": "84600",
+                "addressLocality": "Orange",
+                "postalCode": "84100",
                 "addressCountry": "FR"
             },
             "telephone": "+33 6 51 38 81 81",

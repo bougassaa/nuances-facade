@@ -18,7 +18,7 @@ check(substr_count($vois, 'href="/prestation/ravalement-facade-') === 6, '5 vois
 check(str_contains($vois, 'href="/prestation/ravalement-facade-vaucluse"'), 'lien département');
 check(str_contains($v['body'], 'rel="nofollow noopener"') && str_contains($v['body'], 'https://example.org/Ved%C3%A8ne'), 'sources affichées');
 check(str_contains($v['body'], '"BreadcrumbList"') && str_contains($v['body'], '"Service"'), 'JSON-LD présent');
-check(str_contains($v['body'], '"addressLocality": "Valréas"'), 'LocalBusiness global inchangé');
+check(str_contains($v['body'], '"addressLocality": "Orange"'), 'LocalBusiness global : Orange');
 check(str_contains($v['body'], 'aria-label="Fil d\'Ariane"') && str_contains($v['body'], '>Vaucluse</a>'), 'fil d\'Ariane visible');
 check(str_contains($v['body'], 'href="/contact"') && str_contains($v['body'], 'href="tel:0651388181"'), 'devis + téléphone');
 check(substr_count($v['body'], 'id="nos-prestations"') === 1, 'bloc Nos prestations');

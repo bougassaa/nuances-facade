@@ -13,7 +13,7 @@ foreach (['vaucluse', 'drome', 'gard', 'ardeche', 'orange', 'avignon', 'bollene'
 }
 $zone = sectionById($home['body'], 'zone-intervention');
 check($zone !== '' && !preg_match('/\bkm\b|autour d.Orange/u', strip_tags($zone)), 'zone : ni km ni « autour d\'Orange »');
-check(str_contains($home['body'], 'spécialisée dans la façade à Valréas'), 'accueil : phrase Valréas inchangée (non-objectif adresse)');
+check(str_contains($home['body'], 'spécialisée dans la façade à Orange'), 'accueil : entreprise située à Orange');
 
 $real = get('/realisations');
 check(str_contains($real['body'], 'href="/prestation/ravalement-facade-vedene"') && str_contains($real['body'], 'Ravalement de façade à Vedène'), 'réalisations : lien Vedène');

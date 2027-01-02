@@ -27,8 +27,7 @@
         précisé aux utilisateurs du site internet <a
                 href="https://www.nuances-facade.fr/">https://www.nuances-facade.fr/</a> l'identité des différents
         intervenants dans le cadre de sa réalisation et de son suivi:
-    </p><p><strong>Propriétaire</strong> : EI Nuances Facades Numéro de TVA: FR58949872774 – Avenue Marechal Leclerc 84600
-        VALREAS<br>
+    </p><p><strong>Propriétaire</strong> : El Mehdi BOUGASSAA, entrepreneur individuel (EI), Nuances Façade – 12 rue Aristide Maillol, 84100 Orange<br>
 
         <strong>Responsable publication</strong> : El Mehdi BOUGASSAA – contact@nuances-facade.fr<br>
         Le responsable publication est une personne physique ou une personne morale.<br>
@@ -226,8 +225,8 @@
         contacter <a href="https://www.nuances-facade.fr/">https://www.nuances-facade.fr/</a> par écrit à l’adresse suivante
         : </p>
 
-    Nuances Facades – DPO, El Mehdi BOUGASSAA <br>
-    Avenue Marechal Leclerc 84600 VALREAS.
+    Nuances Façade – DPO, El Mehdi BOUGASSAA <br>
+    12 rue Aristide Maillol, 84100 Orange.
 
     <p>Dans ce cas, l’Utilisateur doit indiquer les Données Personnelles qu’il souhaiterait que <a
                 href="https://www.nuances-facade.fr/">https://www.nuances-facade.fr/</a> corrige, mette à jour ou supprime,
