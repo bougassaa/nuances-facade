@@ -10,18 +10,17 @@
 
     <p><strong>ÉDITEUR</strong></p>
 
-    <p>Le site <a href="http://www.nuances-facade.fr">www.nuances-facade.fr</a> est la propriété exclusive de <strong>Entreprise individuelle </strong><strong>Nuances Facade</strong>, qui l'édite.</p>
+    <p>Le site <a href="http://www.nuances-facade.fr">www.nuances-facade.fr</a> est la propriété exclusive de <strong>El Mehdi BOUGASSAA, entrepreneur individuel (EI)</strong>, exerçant sous le nom <strong>Nuances Façade</strong>, qui l'édite.</p>
 
     <p>
         Tél  : <strong>0651388181</strong>
     </p>
 
-    <p><strong>Avenue Marechal Leclerc </strong><strong>84600 Valréas</strong><br/>
-        Immatriculée au Registre du Commerce et des Sociétés de  <strong>Chambre des métiers </strong>sous le
-        numéro<strong> </strong><strong>94987277400011</strong><strong> </strong></p>
+    <p><strong>12 rue Aristide Maillol, 84100 Orange</strong><br/>
+        Entreprise immatriculée au Registre national des entreprises (RNE) sous le numéro <strong>949 872 774</strong><br/>
+        SIRET : <strong>949 872 774 00029</strong></p>
 
-    <p>Numéro TVA intracommunautaire : <strong>FR58949872774</strong><br/>
-        Adresse de courrier électronique : <strong>contact@nuances-facade.fr</strong> <br/>
+    <p>Adresse de courrier électronique : <strong>contact@nuances-facade.fr</strong> <br/>
          <br/>
         Directeur de la  publication : <strong>El Mehdi BOUGASSAA</strong><br/>
         Contactez le responsable de la publication : <strong>contact@nuances-facade.fr</strong></p>
@@ -30,8 +29,7 @@
 
     <p>Le site est hébergé par <strong>OVH SAS 2, rue Kellermann 59100 Roubaix</strong><br/>
         <u><strong>CREDITS :</strong></u> les mentions légales ont étés générées par <strong><a
-                    href="https://www.generer-mentions-legales.com">mentions légales</a></strong><br/>
-        Horaires de la <strong><a href="http://www.patinoire.biz/p+patinoire-de-lyon---charlemagne+113.html">Patinoire Lyon</a></strong>
+                    href="https://www.generer-mentions-legales.com">mentions légales</a></strong>
     </p>
 
     <p><strong>DESCRIPTION DES SERVICES FOURNIS</strong></p>
